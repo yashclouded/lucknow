@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+:root {
+  --bg-charcoal: #11100e;
+  --bg-ivory: #f3ece0;
+  --bg-stone: #e7decb;
+  --bg-emerald: #10221b;
+  --bg-ember: #1c110c;
+  --ink-dark: #181410;
+  --ink-muted: #675b4e;
+  --ink-light: #f3ece0;
+  --gold: #c99d4e;
+  --gold-bright: #e3ba70;
+  --terracotta: #a74936;
+  --sage: #8dae8b;
+  --hairline-dark: rgba(243, 236, 224, 0.14);
+  --hairline-light: rgba(24, 20, 16, 0.14);
+}
+
+html {
+  background-color: var(--bg-charcoal);
+  color: var(--ink-light);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-charcoal);
+  overflow-x: clip;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-display {
+  font-family: "Syne", sans-serif;
+}
+
+.font-sans-clean {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-urdu {
+  font-family: "Noto Nastaliq Urdu", serif;
+  line-height: 2.25;
+  direction: rtl;
+}
+
+.font-hindi {
+  font-family: "Noto Serif Devanagari", serif;
+  line-height: 1.65;
+}
+
+/* Tactile paper & limestone grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Architectural Mughal / Awadhi cusped arch frame */
+.awadhi-arch-clip {
+  clip-path: polygon(
+    0% 100%,
+    0% 34%,
+    4% 25%,
+    11% 21%,
+    15% 15%,
+    24% 12%,
+    32% 7%,
+    42% 5%,
+    50% 0%,
+    58% 5%,
+    68% 7%,
+    76% 12%,
+    85% 15%,
+    89% 21%,
+    96% 25%,
+    100% 34%,
+    100% 100%
+  );
+}
+
+/* Custom hairline rule with diamond centre */
+.awadhi-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.awadhi-rule::before,
+.awadhi-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.22;
+}
+
+/* Hide scrollbars inside horizontal scroller tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle drop shadow tailored for transparent architectural cutouts */
+.cutout-shadow-deep {
+  filter: drop-shadow(0 28px 42px rgba(8, 6, 4, 0.55));
+}
+
+.cutout-shadow-soft {
+  filter: drop-shadow(0 20px 30px rgba(24, 18, 12, 0.24));
+}
+
+/* Feather masks for cropped edges on transparent cutouts */
+.mask-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 99%);
+}
+
+.mask-fade-sides-bottom {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 74%, transparent 99%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 74%, transparent 99%);
+  mask-composite: intersect;
+}
+
+.mask-fade-sides-soft-bottom {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 13%, #000 87%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 13%, #000 87%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.mask-fade-all-edges {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 9%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.mask-fade-arch-sides {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 86%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.mask-fade-right-wide {
+  -webkit-mask-image:
+    linear-gradient(to right, #000 0%, #000 44%, transparent 74%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, #000 0%, #000 44%, transparent 74%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.mask-fade-rumi {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 18%, #000 28%, #000 72%, transparent 82%),
+    linear-gradient(to bottom, #000 0%, #000 78%, transparent 99%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 18%, #000 28%, #000 72%, transparent 82%),
+    linear-gradient(to bottom, #000 0%, #000 78%, transparent 99%);
+  mask-composite: intersect;
+}
+
+/* Reduced-motion safety */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
